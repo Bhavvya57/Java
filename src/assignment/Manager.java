@@ -1,0 +1,29 @@
+package assignment;
+
+public class Manager extends Employee {
+ private double approvalLimit;
+
+ public Manager(int empId, String name, String dept, String email, double approvalLimit) {
+     super(empId, name, dept, email);
+     this.approvalLimit = approvalLimit;
+ }
+
+ public double getApprovalLimit() { return approvalLimit; }
+ public void setApprovalLimit(double approvalLimit) { this.approvalLimit = approvalLimit; }
+
+ 
+ public boolean approve(Expense expense) {
+     if (expense.getAmount() <= approvalLimit) {
+         expense.setStatus("APPROVED");
+         return true;
+     } else {
+         expense.setStatus("REJECTED");
+         return false;
+     }
+ }
+
+ @Override
+ public String toString() {
+     return "Manager: " + getName() + " (Approval limit: " + approvalLimit + ")";
+ }
+}
